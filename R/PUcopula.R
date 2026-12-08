@@ -1070,8 +1070,8 @@ print("sij[[1]]"); print(sij)
           1])  ))
               } ,
     gamma = { rslt <- exp(-qgamma(matrix(runif(n*.Object@dim),nrow=n,ncol=.Object@dim),
-                          matrix(.Object@pars.a,nrow=n,ncol=.Object@dim, byrow=T),
-                          1+d)) }, #check paper, looks different
+                          1+matrix(.Object@pars.a,nrow=n,ncol=.Object@dim, byrow=T),
+                          1+d)) },
     beta = {rslt <-qbeta( matrix(runif(n*.Object@dim),nrow=n,ncol=.Object@dim),
                             d,
                             matrix(.Object@pars.a+1,nrow=n,ncol=.Object@dim,byrow=TRUE)-d)} ,
@@ -1080,7 +1080,7 @@ print("sij[[1]]"); print(sij)
                                  1/(1-log(d)))) }, ### REMOVE?
     poisson = {rslt <- 1-exp(-qgamma( matrix(runif(n*.Object@dim),nrow=n,ncol=.Object@dim),
                                     shape=d+1,
-                                    rate=1+matrix(.Object@pars.a+1,nrow=n,ncol=.Object@dim,byrow=TRUE))) }, #scale=1/(1+matrix(.Object@pars.a+1,nrow=n,ncol=.Object@dim,byrow=TRUE))))) },
+                                    rate=1+matrix(.Object@pars.a,nrow=n,ncol=.Object@dim,byrow=TRUE))) }, #scale=1/(1+matrix(.Object@pars.a+1,nrow=n,ncol=.Object@dim,byrow=TRUE))))) },
     power = {
 
         beta <- matrix(.Object@pars.a,nrow=n,ncol=.Object@dim, byrow=T)
